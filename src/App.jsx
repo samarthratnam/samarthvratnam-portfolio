@@ -185,7 +185,7 @@ function App() {
           }}
           experience={activeSection}
           initialActiveExperience={experiencePanelMode}
-          allowInternalToggle={experiencePanelMode !== "secl"}
+          allowInternalToggle={experiencePanelMode === "agenticBootcamp"}
         />
 
         <SkillsShowcasePanel

@@ -150,6 +150,120 @@ function ExperienceShowcasePanel({ isOpen, onClose, experience, initialActiveExp
       repoLabel: "",
       secondaryCard: null,
     },
+    midcenturyLabs: {
+      header: "Remote AI Training Internship",
+      subtitle: "Midcentury Labs, Inc.",
+      role: "AI Training Intern",
+      date: "6 May 2026 – 15 July 2026",
+      summary: [
+        "Successfully completed a paid remote (work-from-home) internship as an AI Training Intern.",
+        "Worked on AI training and data operations, contributing to machine learning workflows while ensuring data quality and consistency.",
+      ],
+      highlights: {
+        contributions: [
+          "Contributed to AI training and data operations.",
+          "Supported machine learning workflows.",
+          "Helped ensure data quality and consistency.",
+        ],
+        takeaways: [
+          "Gained experience in remote AI training operations.",
+          "Strengthened attention to data quality in machine learning workflows.",
+        ],
+      },
+      certificateUrl: "/certificates/MidcenturyLabsInternship.png",
+      certificateTitle: "Midcentury Labs Internship Certificate",
+      repoUrl: null,
+      repoLabel: "",
+      secondaryCard: null,
+    },
+    yuvaanHackathon: {
+      header: "National AI/ML Hackathon - YUVAAN",
+      subtitle: "Vivriti Capital of YUVAAN · IIT Hyderabad via Unstop",
+      role: "Hackathon Participant",
+      date: "",
+      summary: [
+        "Certificate of Participation for the National AI/ML Hackathon by Vivriti Capital of YUVAAN, organised by IIT Hyderabad via Unstop.",
+        "Represented Koneru Lakshmaiah Education Foundation (K.L. University) as part of Team O(1), collaborating on AI/ML problem-solving under competitive constraints.",
+      ],
+      highlights: {
+        contributions: [
+          "Represented K.L. University as part of Team O(1).",
+          "Collaborated on AI/ML problem-solving under competitive constraints.",
+        ],
+        takeaways: [
+          "Applied teamwork and problem-solving in a competitive hackathon.",
+        ],
+      },
+      certificateUrl: "/certificates/IITHYDHACKATHON.png",
+      certificateTitle: "National AI/ML Hackathon Certificate",
+      repoUrl: null,
+      repoLabel: "",
+      secondaryCard: null,
+    },
+    adobeHackathon: {
+      header: "Adobe University Hackathon",
+      subtitle: "Adobe via Unstop",
+      role: "Hackathon Participant",
+      date: "9 August 2026",
+      summary: [
+        "Certificate of Participation for the Adobe University Hackathon, organised by Adobe via Unstop.",
+        "Represented Koneru Lakshmaiah Education Foundation (K.L. University), Guntur, collaborating on competitive problem-solving and technical innovation.",
+      ],
+      highlights: {
+        contributions: [
+          "Represented K.L. University, Guntur.",
+          "Collaborated on competitive problem-solving and technical innovation.",
+        ],
+        takeaways: [
+          "Practiced collaborative problem-solving in a competitive setting.",
+        ],
+      },
+      certificateUrl: "/certificates/adobehackathon.png",
+      certificateTitle: "Adobe University Hackathon Certificate",
+      repoUrl: null,
+      repoLabel: "",
+      secondaryCard: null,
+    },
+    hackIITD: {
+      header: "HackIIITD - ESYA'26",
+      subtitle: "Indraprastha Institute of Information Technology Delhi via Unstop",
+      role: "Hackathon Participant",
+      date: "ESYA'26",
+      summary: [
+        "Certificate of Participation for HackIIITD of ESYA'26, organised by Indraprastha Institute of Information Technology (IIIT), Delhi via Unstop.",
+        "Represented Koneru Lakshmaiah Education Foundation (K.L. University), Guntur as part of Team CODE-OPs, collaborating on technical problem-solving under competitive constraints.",
+      ],
+      highlights: {
+        contributions: [
+          "Represented K.L. University, Guntur as part of Team CODE-OPs.",
+          "Collaborated on technical problem-solving under competitive constraints.",
+        ],
+        takeaways: [
+          "Built teamwork and technical problem-solving experience in a competitive setting.",
+        ],
+      },
+      certificateUrl: "/certificates/hackiitd.png",
+      certificateTitle: "HackIIITD Certificate",
+      repoUrl: null,
+      repoLabel: "",
+      secondaryCard: null,
+    },
+    geminiWorkshop: {
+      header: "Gemini Workshop",
+      subtitle: "Gemini",
+      role: "Workshop Participant",
+      date: "",
+      summary: ["Certificate of participation in a Gemini workshop."],
+      highlights: {
+        contributions: ["Participated in a Gemini workshop."],
+        takeaways: ["Gained exposure to Gemini through a workshop."],
+      },
+      certificateUrl: "/certificates/geminiworkshop.png",
+      certificateTitle: "Gemini Workshop Certificate",
+      repoUrl: null,
+      repoLabel: "",
+      secondaryCard: null,
+    },
   };
 
   const activeData = experienceMap[activeExperience] || experienceMap.secl;
@@ -214,6 +328,34 @@ function ExperienceShowcasePanel({ isOpen, onClose, experience, initialActiveExp
             >
               Agentic AI Boot Camp
             </button>
+            <button
+              className={`experience-showcase__switch ${activeExperience === "yuvaanHackathon" ? "is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveExperience("yuvaanHackathon")}
+            >
+              YUVAAN AI/ML Hackathon
+            </button>
+            <button
+              className={`experience-showcase__switch ${activeExperience === "adobeHackathon" ? "is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveExperience("adobeHackathon")}
+            >
+              Adobe University Hackathon
+            </button>
+            <button
+              className={`experience-showcase__switch ${activeExperience === "hackIITD" ? "is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveExperience("hackIITD")}
+            >
+              HackIIITD
+            </button>
+            <button
+              className={`experience-showcase__switch ${activeExperience === "geminiWorkshop" ? "is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveExperience("geminiWorkshop")}
+            >
+              Gemini Workshop
+            </button>
           </div>
         ) : null}
 
@@ -221,7 +363,9 @@ function ExperienceShowcasePanel({ isOpen, onClose, experience, initialActiveExp
           <section className="experience-showcase__section">
             <p className="experience-showcase__subtitle">{activeData.subtitle}</p>
             <p className="experience-showcase__role">{activeData.role}</p>
-            <p className="experience-showcase__date">{activeData.date}</p>
+            {activeData.date ? (
+              <p className="experience-showcase__date">{activeData.date}</p>
+            ) : null}
 
             <div className="experience-showcase__summary">
               {activeData.summary.map((item, index) => (

@@ -17,11 +17,13 @@ export const portfolioProfile = {
   github: "https://github.com/samarthratnam",
   codechef: "https://www.codechef.com/users/kl2400031630",
   leetcode: "https://leetcode.com/u/samarthvratnam/",
+  hackerrank: "https://www.hackerrank.com/profile/kl2400031630",
 };
 
 export const projectShowcaseProjects = [
   {
     id: "vinyltab",
+    category: "web-apps",
     title: "VinylTab",
     host: "vinyl-tab.vercel.app",
     summary:
@@ -37,6 +39,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "rock-paper-scissors",
+    category: "games",
     title: "Rock Paper Scissors",
     host: "Vercel deployment",
     summary:
@@ -54,6 +57,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "tic-tac-toe",
+    category: "games",
     title: "Tic-Tac-Toe",
     host: "tic-tac-toe-game-chi-lime.vercel.app",
     summary: "A bright and playful Tic-Tac-Toe implementation with a bold game board UI.",
@@ -67,7 +71,24 @@ export const projectShowcaseProjects = [
     previewTheme: "tictactoe",
   },
   {
+    id: "unity-2d-game",
+    category: "games",
+    title: "2D Unity Game",
+    host: "LinkedIn project post",
+    summary:
+      "A first 2D game project built in Unity with C#, featuring enemy waves, combat, and score tracking.",
+    description:
+      "Learned Unity fundamentals including scenes, prefabs, and physics while building gameplay systems for movement, attacks, respawning, animations, events, timers, and score counters.",
+    tech: ["Unity", "C#", "2D Game Development"],
+    projectUrl:
+      "https://www.linkedin.com/posts/samarth-v-ratnam-13456534b_unity-csharp-gamedevelopment-ugcPost-7362282305148579841-AZaH/",
+    projectLinkLabel: "LinkedIn",
+    imageUrl: "/project-showcase/unitygame.png",
+    imageAlt: "Gameplay screenshot from a 2D Unity game",
+  },
+  {
     id: "smartcity",
+    category: "web-apps",
     title: "CityAccess",
     host: "smartcity-psi.vercel.app",
     summary:
@@ -83,6 +104,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "eduerp",
+    category: "web-apps",
     title: "EDUERP",
     host: "eduerp-gamma.vercel.app",
     summary:
@@ -98,6 +120,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "nutritrack",
+    category: "ai-ml",
     title: "NutriTrack",
     host: "nutri-track-delta-henna.vercel.app",
     summary:
@@ -113,6 +136,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "secl-internship",
+    category: "web-apps",
     title: "SECL Internship Management System",
     host: "GitHub repository",
     summary:
@@ -127,6 +151,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "animanga",
+    category: "web-apps",
     title: "Animanga",
     host: "animanga-livid.vercel.app",
     summary:
@@ -143,6 +168,7 @@ export const projectShowcaseProjects = [
   },
   {
     id: "maia-v1",
+    category: "ai-ml",
     title: "M.A.I.A V1",
     host: "GitHub repository",
     summary:
@@ -154,6 +180,65 @@ export const projectShowcaseProjects = [
     imageUrl: "/project-showcase/maia-v1.png",
     imageAlt: "M.A.I.A V1 project screenshot",
     previewTheme: "maia",
+  },
+  {
+    id: "zepto-sql-analysis",
+    category: "data-databases",
+    title: "Zepto Data Analysis with SQL",
+    host: "LinkedIn project post",
+    summary:
+      "A DBMS course project applying SQL to a custom-format dataset inspired by Zepto.",
+    description:
+      "Practiced JOINs; WHERE, IN, and NOT IN filters; GROUP BY with COUNT(), AVG(), and SUM(); identifying unsold products and top-selling categories; calculating order revenue; analyzing category discount patterns; and writing clean SQL in MySQL Workbench and VS Code.",
+    tech: ["SQL", "MySQL Workbench", "VS Code", "Data Analysis"],
+    projectUrl:
+      "https://www.linkedin.com/posts/samarth-v-ratnam-13456534b_sql-dbms-zepto-ugcPost-7353629104232955904-6D-x/",
+    projectLinkLabel: "LinkedIn",
+    imageUrl: "/project-showcase/ZeptoDataAnalysisSQL.png",
+    imageAlt: "Zepto SQL data analysis project",
+  },
+  {
+    id: "java-jdbc-mysql",
+    category: "data-databases",
+    title: "Java JDBC MySQL Project",
+    host: "LinkedIn project post",
+    summary: "A Java project exploring JDBC connectivity with a MySQL database.",
+    description:
+      "A hands-on Java and JDBC project applying database connectivity concepts with MySQL. See the LinkedIn post for project details.",
+    tech: ["Java", "JDBC", "MySQL"],
+    projectUrl:
+      "https://www.linkedin.com/posts/samarth-v-ratnam-13456534b_java-jdbc-mysql-ugcPost-7416507658108633088-XIbX/",
+    projectLinkLabel: "LinkedIn",
+    imageUrl: "/project-showcase/jdbc.png",
+    imageAlt: "Java JDBC MySQL project",
+  },
+  {
+    id: "customer-churn-prediction",
+    category: "ai-ml",
+    title: "Customer Churn Prediction",
+    host: "GitHub repository",
+    summary:
+      "A machine-learning workflow to predict whether customers are likely to leave a service.",
+    description:
+      "Explores customer behavior through exploratory data analysis, preprocessing, feature engineering, model training, and classification evaluation. The project includes a reusable prediction pipeline and saved trained model.",
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Jupyter"],
+    githubUrl:
+      "https://github.com/samarthratnam/Customer-Churn-Prediction.git",
+    imageUrl: "/project-showcase/customnerchurnprediction.png",
+    imageAlt: "Customer churn prediction project screenshot",
+  },
+  {
+    id: "pokedex",
+    category: "data-databases",
+    title: "Pokedex",
+    host: "GitHub repository",
+    summary: "A Python data-analysis practice project using Pokémon data.",
+    description:
+      "A hands-on project for practicing data cleaning, exploration, statistical analysis, and visualization with Pandas, NumPy, Matplotlib, and Seaborn.",
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "EDA"],
+    githubUrl: "https://github.com/samarthratnam/Pokedex.git",
+    imageUrl: "/project-showcase/pokedex.png",
+    imageAlt: "Pokedex data analysis project screenshot",
   },
 ];
 
@@ -297,6 +382,11 @@ export const sectionMilestones = [
         url: portfolioProfile.leetcode,
         meta: "samarthvratnam",
       },
+      {
+        title: "HackerRank",
+        url: portfolioProfile.hackerrank,
+        meta: "kl2400031630",
+      },
     ],
   },
   {
@@ -375,6 +465,22 @@ export const sectionMilestones = [
   summary:
     "Completed a software development internship focused on building practical applications, database design, and solving real-world industry challenges.",
   imageUrl: "/certificates/seclinternship.png",
+  url: null,
+},
+{
+  id: "crud-operations-mongodb",
+  title: "CRUD Operations with MongoDB",
+  issuer: "MongoDB",
+  summary: "Certificate recognizing work with CRUD operations using MongoDB.",
+  imageUrl: "/certificates/CRUDopsMONGODB.png",
+  url: null,
+},
+{
+  id: "tata-genai",
+  title: "Tata GenAI",
+  issuer: "Tata",
+  summary: "Certificate recognizing completion of a Tata generative AI program.",
+  imageUrl: "/certificates/tatagenai.png",
   url: null,
 },
     ],

@@ -1730,6 +1730,7 @@ body.checkmate-mode .section-modal p {
 
 .experience-showcase__switches {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0 1rem 0.75rem;
 }
@@ -1756,7 +1757,7 @@ body.checkmate-mode .section-modal p {
 
 @media (max-width: 760px) {
   .experience-showcase__switches {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 }
 
@@ -1941,6 +1942,21 @@ body.checkmate-mode .section-modal p {
   overscroll-behavior: contain;
   scroll-snap-type: y proximity;
   scrollbar-gutter: stable;
+}
+
+.projects-showcase__category {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.projects-showcase__category-title {
+  margin: 0;
+  padding: 0.35rem 0 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
 }
 
 .project-card {

@@ -258,6 +258,13 @@ function SectionModal({ section, currentPly, onOpenProjectsShowcase, onOpenSocia
             <button
               className="section-modal__button"
               type="button"
+              onClick={() => onOpenExperienceShowcase("midcenturyLabs")}
+            >
+              Open Remote AI Training Internship
+            </button>
+            <button
+              className="section-modal__button"
+              type="button"
               onClick={() => onOpenExperienceShowcase("agenticBootcamp")}
             >
               Open Other Experiences

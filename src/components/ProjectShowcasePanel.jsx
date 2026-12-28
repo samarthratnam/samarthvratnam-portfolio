@@ -304,6 +304,13 @@ function ProjectPreview({ project }) {
   );
 }
 
+const projectCategories = [
+  { id: "web-apps", title: "Web Apps & Platforms" },
+  { id: "ai-ml", title: "AI & Machine Learning" },
+  { id: "data-databases", title: "Data & Databases" },
+  { id: "games", title: "Games" },
+];
+
 function ProjectShowcasePanel({ isOpen, onClose, projects }) {
   return (
     <div className={`projects-showcase ${isOpen ? "is-open" : ""}`}>
@@ -335,51 +342,89 @@ function ProjectShowcasePanel({ isOpen, onClose, projects }) {
         </div>
 
         <div className="projects-showcase__rail">
-          {projects.map((project) => (
-            <article key={project.id} className="project-card">
-              <ProjectPreview project={project} />
+          {projectCategories.map((category) => {
+            const categoryProjects = projects.filter(
+              (project) => project.category === category.id,
+            );
 
-              <div className="project-card__body">
-                <div className="project-card__heading">
-                  <div className="project-card__title-group">
-                    <p className="project-card__host">{project.host}</p>
-                    <h3>{project.title}</h3>
-                  </div>
-                </div>
+            if (categoryProjects.length === 0) {
+              return null;
+            }
 
-                <p className="project-card__summary">{project.summary}</p>
-                <p className="project-card__description">{project.description}</p>
+            return (
+              <section
+                className="projects-showcase__category"
+                key={category.id}
+                aria-labelledby={`projects-category-${category.id}`}
+              >
+                <h3
+                  className="projects-showcase__category-title"
+                  id={`projects-category-${category.id}`}
+                >
+                  {category.title}
+                </h3>
 
-                <div className="project-card__tech">
-                  {project.tech.map((item) => (
-                    <span key={`${project.id}-${item}`}>{item}</span>
-                  ))}
-                </div>
+                {categoryProjects.map((project) => (
+                  <article key={project.id} className="project-card">
+                    <ProjectPreview project={project} />
 
-                <div className="project-card__links">
-                  <a
-                    className="project-card__link"
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    GitHub
-                  </a>
+                    <div className="project-card__body">
+                      <div className="project-card__heading">
+                        <div className="project-card__title-group">
+                          <p className="project-card__host">{project.host}</p>
+                          <h3>{project.title}</h3>
+                        </div>
+                      </div>
 
-                  {project.vercelUrl ? (
-                    <a
-                      className="project-card__link project-card__link--primary"
-                      href={project.vercelUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </article>
-          ))}
+                      <p className="project-card__summary">{project.summary}</p>
+                      <p className="project-card__description">{project.description}</p>
+
+                      <div className="project-card__tech">
+                        {project.tech.map((item) => (
+                          <span key={`${project.id}-${item}`}>{item}</span>
+                        ))}
+                      </div>
+
+                      <div className="project-card__links">
+                        {project.githubUrl ? (
+                          <a
+                            className="project-card__link"
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            GitHub
+                          </a>
+                        ) : null}
+
+                        {project.projectUrl ? (
+                          <a
+                            className="project-card__link"
+                            href={project.projectUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {project.projectLinkLabel ?? "Project"}
+                          </a>
+                        ) : null}
+
+                        {project.vercelUrl ? (
+                          <a
+                            className="project-card__link project-card__link--primary"
+                            href={project.vercelUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Live
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </section>
+            );
+          })}
         </div>
       </aside>
     </div>

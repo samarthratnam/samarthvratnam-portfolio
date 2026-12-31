@@ -5,6 +5,8 @@ import Folder from "./components/Folder";
 import FolderFloat from "./components/FolderFloat";
 import Particles from "./components/Particles";
 import ScrollReveal from "./components/ScrollReveal";
+import SlingButton from "./components/SlingButton";
+import SplitFlapText from "./components/SplitFlapText";
 import ThoughtLine from "./components/ThoughtLine";
 import idCardImage from "../images/idcardimage.jpeg";
 import {
@@ -131,10 +133,70 @@ function AboutLanyard() {
   );
 }
 
-function ResumePaper({ resumeUrl, isCompact, onError }) {
+function ResumePaper({ resumeUrl, resumeDownloadName, isCompact, onError }) {
   const containerRef = useRef(null);
+  const actionTimerRef = useRef(null);
+  const showActionsRef = useRef(false);
+  const hoveredActionRef = useRef("");
+  const suppressActionClickRef = useRef(0);
   const [isNearViewport, setIsNearViewport] = useState(false);
+  const [showActions, setShowActions] = useState(false);
+  const [hoveredAction, setHoveredAction] = useState("");
   const sceneHeight = isCompact ? 480 : 620;
+
+  useEffect(() => () => {
+    if (actionTimerRef.current) window.clearTimeout(actionTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    showActionsRef.current = showActions;
+  }, [showActions]);
+
+  useEffect(() => {
+    const getDroppedAction = (x, y) => {
+      const target = document.elementFromPoint(x, y);
+      return target?.closest("[data-resume-action]")?.dataset.resumeAction ?? "";
+    };
+
+    const handlePointerMove = (event) => {
+      if (!showActionsRef.current) return;
+      const action = getDroppedAction(event.clientX, event.clientY);
+      hoveredActionRef.current = action;
+      setHoveredAction(action);
+    };
+
+    const handlePointerUp = (event) => {
+      const action = hoveredActionRef.current || getDroppedAction(event.clientX, event.clientY);
+
+      if (action === "view") {
+        window.open(resumeUrl, "_blank", "noopener,noreferrer");
+      } else if (action === "download") {
+        const link = document.createElement("a");
+        link.href = resumeUrl;
+        link.download = resumeDownloadName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      if (action) suppressActionClickRef.current = Date.now() + 500;
+      hoveredActionRef.current = "";
+      setHoveredAction("");
+      if (action) {
+        setShowActions(false);
+        showActionsRef.current = false;
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+    };
+  }, [resumeUrl, resumeDownloadName]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -185,6 +247,22 @@ function ResumePaper({ resumeUrl, isCompact, onError }) {
             draggable
             returnToOrigin
             onError={onError}
+            onStateChange={(paperState) => {
+              if (actionTimerRef.current) {
+                window.clearTimeout(actionTimerRef.current);
+                actionTimerRef.current = null;
+              }
+
+              if (paperState === "holding" || paperState === "crumpled") {
+                setShowActions(true);
+                return;
+              }
+
+              actionTimerRef.current = window.setTimeout(() => {
+                setShowActions(false);
+                actionTimerRef.current = null;
+              }, 2200);
+            }}
           />
         </Suspense>
       ) : (
@@ -194,6 +272,37 @@ function ResumePaper({ resumeUrl, isCompact, onError }) {
           style={{ height: sceneHeight }}
         />
       )}
+      {showActions ? (
+        <div className="resume-crumple-actions" role="group" aria-label="Resume actions">
+          <button
+            type="button"
+            data-resume-action="view"
+            className={hoveredAction === "view" ? "is-hovered" : ""}
+            onClick={() => {
+              if (Date.now() < suppressActionClickRef.current) return;
+              window.open(resumeUrl, "_blank", "noopener,noreferrer");
+            }}
+          >
+            Open and view <span aria-hidden="true">↗</span>
+          </button>
+          <button
+            type="button"
+            data-resume-action="download"
+            className={hoveredAction === "download" ? "is-hovered" : ""}
+            onClick={() => {
+              if (Date.now() < suppressActionClickRef.current) return;
+              const link = document.createElement("a");
+              link.href = resumeUrl;
+              link.download = resumeDownloadName;
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+            }}
+          >
+            Download <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -246,6 +355,89 @@ function ProjectStackCard({ project, index }) {
         </div>
       </div>
     </Card>
+  );
+}
+
+function ContactEmailForm({ recipient }) {
+  const formRef = useRef(null);
+  const [sendStatus, setSendStatus] = useState("");
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const senderEmail = String(formData.get("senderEmail") ?? "").trim();
+    const subject = String(formData.get("subject") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const body = `${message}\n\nReply to: ${senderEmail}`;
+    const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+    setSendStatus("Your email app should open with this message. Review it and press Send there.");
+  };
+
+  return (
+    <form className="contact-compose" ref={formRef} onSubmit={handleSubmit}>
+      <label className="contact-compose__field">
+        Your email
+        <input
+          type="email"
+          name="senderEmail"
+          autoComplete="email"
+          placeholder="you@example.com"
+          required
+        />
+      </label>
+      <label className="contact-compose__field">
+        Subject
+        <input
+          type="text"
+          name="subject"
+          placeholder="What would you like to discuss?"
+          maxLength={160}
+          required
+        />
+      </label>
+      <label className="contact-compose__field">
+        Message
+        <textarea
+          name="message"
+          placeholder="Write your message..."
+          rows={5}
+          maxLength={5000}
+          required
+        />
+      </label>
+      <div className="contact-compose__send">
+        <p>Drag the button away and release to send.</p>
+        <SlingButton
+          ariaLabel="Open email composer"
+          onSend={() => formRef.current?.requestSubmit()}
+          size={58}
+          armAt={42}
+          maxPull={140}
+          flight={110}
+          tapSends
+        />
+      </div>
+      <p className="contact-compose__status" role="status" aria-live="polite">
+        {sendStatus}
+      </p>
+      <p className="contact-compose__note">
+        Your browser does not share its signed-in email with this page. Add your email above;
+        the message will open in your email app, where you can review and send it.
+      </p>
+    </form>
+  );
+}
+
+function BackToTopLink() {
+  return (
+    <a className="section-back-to-top" href="#home">
+      Back to top <span aria-hidden="true">↑</span>
+    </a>
   );
 }
 
@@ -318,12 +510,14 @@ function App() {
   const experienceGroups = [
     {
       id: "internships",
-      title: "Internship Experiences",
+      title: "Internships",
       entries: certificates.filter((certificate) => certificate.category === "internships"),
     },
     {
       id: "hackathons-bootcamps",
       title: "Hackathons & Bootcamps",
+      description:
+        "Competing in hackathons and bootcamps taught me more about engineering than any lecture could. Under tight deadlines, I learned to scope problems quickly, prioritize what matters most, and ship something working before time runs out. Working with teammates from different backgrounds showed me how to divide work, communicate clearly, and make decisions together. Each event also exposed me to new tools and ideas, from AI systems to real product design, and pushed me to keep learning long after the final buzzer.",
       entries: certificates.filter((certificate) => certificate.category === "hackathons-bootcamps"),
     },
   ];
@@ -446,6 +640,7 @@ function App() {
             </CardSwap>
             <p className="project-swap-hint">Drag the top card or use arrow keys to browse.</p>
           </div>
+          <BackToTopLink />
         </section>
 
         <section className="about-section section-wrap section-block" id="about">
@@ -626,6 +821,7 @@ function App() {
               </Folder>
             </div>
           </div>
+          <BackToTopLink />
         </section>
 
         <section className="experience-section section-wrap section-block" id="experience">
@@ -638,10 +834,15 @@ function App() {
                 containerClassName="experience-section__title"
                 textClassName="experience-section__title-text"
               >
-                Experience beyond the classroom.
+                Experience Beyond the Classroom
               </ScrollReveal>
             </div>
-            <p>Internships and other experiences that shaped my learning.</p>
+            <p>
+              Every project, competition, and program here taught me something
+              I couldn&apos;t learn from a textbook: how to work under pressure,
+              how to learn with people who know more than I do, and how to turn
+              an idea into something real.
+            </p>
           </div>
           <div className="experience-groups">
             {experienceGroups.map((group) => (
@@ -657,6 +858,9 @@ function App() {
                   </ScrollReveal>
                   <span>{String(group.entries.length).padStart(2, "0")}</span>
                 </div>
+                {group.description ? (
+                  <p className="experience-group__description">{group.description}</p>
+                ) : null}
                 <div className="experience-entries">
                   {group.entries.map((entry) => (
                     <article className="experience-entry" key={entry.id}>
@@ -688,6 +892,7 @@ function App() {
               </div>
             ))}
           </div>
+          <BackToTopLink />
         </section>
 
         <section className="skills-section section-wrap section-block" id="skills">
@@ -703,7 +908,9 @@ function App() {
               <article className="skill-group" key={group.title}>
                 <div className="skill-group__heading">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{group.title.replace(/^[^A-Za-z0-9]+/, "")}</h3>
+                  <h3>
+                    <SplitFlapText text={group.title.replace(/^[^A-Za-z0-9]+/, "")} />
+                  </h3>
                 </div>
                 <div className="tag-list">
                   {group.items.map((skill) => (
@@ -713,6 +920,7 @@ function App() {
               </article>
             ))}
           </div>
+          <BackToTopLink />
         </section>
 
         <section className="certificates-section section-wrap section-block" id="certificates">
@@ -762,6 +970,7 @@ function App() {
               </p>
             )}
           </div>
+          <BackToTopLink />
         </section>
 
         {resume?.resumeUrl ? (
@@ -776,48 +985,35 @@ function App() {
             <div className="resume-showcase">
               <ResumePaper
                 resumeUrl={resume.resumeUrl}
+                resumeDownloadName={resume.resumeDownloadName}
                 isCompact={isCompact}
                 onError={(error) => setResumePaperError(error.message)}
               />
-              <div className="resume-showcase__copy">
-                <p className="subsection-label">Interactive résumé</p>
-                <h3>Hold, crumple, and release.</h3>
-                <p>
-                  Hold the paper to crumple it; release to restore it. You can
-                  also drag it around the stage.
+              {resumePaperError ? (
+                <p className="resume-showcase__error" role="status">
+                  Interactive preview unavailable: {resumePaperError}.
                 </p>
-                <div className="resume-showcase__actions">
-                  <a href={resume.resumeUrl} target="_blank" rel="noreferrer">
-                    Open full résumé <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href={resume.resumeUrl} download={resume.resumeDownloadName}>
-                    Download résumé <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-                {resumePaperError ? (
-                  <p className="resume-showcase__error" role="status">
-                    Interactive preview unavailable: {resumePaperError}. Use
-                    the links to view or download the original résumé.
-                  </p>
-                ) : null}
-              </div>
+              ) : null}
             </div>
+            <BackToTopLink />
           </section>
         ) : null}
 
         <section className="contact-section section-wrap section-block" id="contact">
           <p className="eyebrow">07 / Say hello</p>
           <h2>Have a good idea?<br /><span>Let&apos;s make it real.</span></h2>
+          <ContactEmailForm recipient={portfolioProfile.email} />
           <a className="contact-email" href={portfolioProfile.linkedin} target="_blank" rel="noreferrer">
-            Connect on LinkedIn <span aria-hidden="true">↗</span>
+            Or connect on LinkedIn <span aria-hidden="true">↗</span>
           </a>
           <div className="social-links" id="socials">
             {socials.map((social) => (
               <a href={social.url} target="_blank" rel="noreferrer" key={social.title}>
-                {social.title}<span aria-hidden="true"> ↗</span>
+                {social.title} <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
+          <BackToTopLink />
         </section>
       </main>
 

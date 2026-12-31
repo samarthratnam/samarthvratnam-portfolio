@@ -1,0 +1,55 @@
+.split-flap-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.035em;
+  font: inherit;
+  letter-spacing: 0.035em;
+  white-space: pre;
+}
+
+.split-flap-text__tile {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.56em;
+  height: 1.15em;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 50%);
+  perspective: 8em;
+}
+
+.split-flap-text__tile::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  content: "";
+}
+
+.split-flap-text__glyph {
+  display: inline-block;
+  animation: split-flap-turn 75ms ease-in-out both;
+  transform-origin: center center;
+}
+
+@keyframes split-flap-turn {
+  0% {
+    opacity: 0.45;
+    transform: rotateX(-80deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-flap-text__glyph {
+    animation: none;
+  }
+}

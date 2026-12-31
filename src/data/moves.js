@@ -13,6 +13,7 @@ export const openingMoves = [
 
 export const portfolioProfile = {
   name: "Samarth V Ratnam",
+  email: "2400031630csehte@gmail.com",
   linkedin: "https://www.linkedin.com/in/samarth-v-ratnam-13456534b/",
   github: "https://github.com/samarthratnam",
   codechef: "https://www.codechef.com/users/kl2400031630",
@@ -472,7 +473,7 @@ export const sectionMilestones = [
   date: "May 2026 – Jul 2026",
   category: "internships",
   summary:
-    "Completed a software development internship focused on building practical applications, database design, and solving real-world industry challenges.",
+    "This was where software met real life. I built a full-stack Internship Management System used by 500+ people and helped cut HR processing time from 5 days to 24 hours. Seeing a system I built make everyday work easier was the moment I knew I wanted to build software for a living.",
   imageUrl: "/certificates/internships/seclinternship.png",
   url: null,
 },
@@ -496,12 +497,12 @@ export const sectionMilestones = [
 },
 {
   id: "midcentury-labs-internship",
-  title: "Remote AI Training Internship",
-  issuer: "Midcentury Labs, Inc.",
-  date: "6 May 2026 – 15 July 2026",
+  title: "AI Training Internship",
+  issuer: "Midcentury Labs, Inc. (Remote, Paid)",
+  date: "May 2026 – Jul 2026",
   category: "internships",
   summary:
-    "Completed a paid remote internship as an AI Training Intern, contributing to AI training and data operations while supporting machine learning workflows and data quality.",
+    "I contributed to AI training and data quality workflows, learning how the data behind machine learning models shapes everything they do. It taught me that good AI starts with careful, patient work on the details.",
   imageUrl: "/certificates/internships/MidcenturyLabsInternship.png",
   url: null,
 },

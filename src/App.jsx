@@ -592,7 +592,6 @@ function App() {
         <section className="work-section section-wrap section-block" id="work">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">01 / Selected work</p>
               <h2>Things I&apos;ve <span>made.</span></h2>
             </div>
             <p>A collection of experiments, products, and projects built to solve real problems.</p>
@@ -646,7 +645,6 @@ function App() {
         <section className="about-section section-wrap section-block" id="about">
           <div className="about-prologue">
             <div className="about-prologue__copy">
-              <p className="eyebrow">02 / Prologue</p>
               <h2>Samarth V Ratnam</h2>
               <p className="about-prologue__role">
                 Software Engineer in the making. AI tinkerer. Builder of things
@@ -661,7 +659,6 @@ function App() {
           <div className="about-story" id="about-story">
             <div className="about-story__heading">
               <div>
-                <p className="eyebrow">A story in six pages</p>
                 <h3>Open the folder</h3>
               </div>
               <p>Click a page to bring it forward. Scroll within it to read.</p>
@@ -827,7 +824,6 @@ function App() {
         <section className="experience-section section-wrap section-block" id="experience">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">03 / Experience</p>
               <ScrollReveal
                 {...experienceRevealProps}
                 as="h2"
@@ -898,7 +894,6 @@ function App() {
         <section className="skills-section section-wrap section-block" id="skills">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">04 / Toolkit</p>
               <h2>Tools for the <span>journey.</span></h2>
             </div>
             <p>The technologies and practices I use to turn ideas into working software.</p>
@@ -926,7 +921,6 @@ function App() {
         <section className="certificates-section section-wrap section-block" id="certificates">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">05 / Milestones</p>
               <h2>Proof of <span>progress.</span></h2>
             </div>
             <p>Courses, achievements, and experiences that mark the learning along the way.</p>
@@ -977,7 +971,6 @@ function App() {
           <section className="resume-section section-wrap section-block" id="resume">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">06 / Résumé</p>
                 <h2>My résumé, <span>in motion.</span></h2>
               </div>
               <p>Explore an interactive version, or open and download the original résumé.</p>
@@ -1000,7 +993,6 @@ function App() {
         ) : null}
 
         <section className="contact-section section-wrap section-block" id="contact">
-          <p className="eyebrow">07 / Say hello</p>
           <h2>Have a good idea?<br /><span>Let&apos;s make it real.</span></h2>
           <ContactEmailForm recipient={portfolioProfile.email} />
           <a className="contact-email" href={portfolioProfile.linkedin} target="_blank" rel="noreferrer">
